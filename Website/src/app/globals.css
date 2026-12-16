@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  /* Accent: coffee brown */
+  --color-brand-50: #faf4ec;
+  --color-brand-100: #f1e3d1;
+  --color-brand-200: #e3c7a6;
+  --color-brand-300: #d1a679;
+  --color-brand-400: #b98552;
+  --color-brand-500: #9f6a3a;
+  --color-brand-600: #84552b;
+  --color-brand-700: #6a4221;
+  --color-brand-800: #51321a;
+  --color-brand-900: #3b2413;
+
+  /* Neutrals: warm beige greys (used instead of Tailwind's cool greys) */
+  --color-sand-50: #f8f3eb;
+  --color-sand-100: #f1e9dd;
+  --color-sand-200: #e6dacb;
+  --color-sand-300: #d5c5b1;
+  --color-sand-400: #a8957d;
+  --color-sand-500: #75644f;
+  --color-sand-600: #5e4f3e;
+  --color-sand-700: #4b3e31;
+  --color-sand-800: #372d23;
+  --color-sand-900: #2a2119;
+
+  /* Card / panel surface */
+  --color-cream: #fffcf7;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-ping-soft: ping-soft 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes ping-soft {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-sand-50 text-sand-900 antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+    }
+  }
+}
+
+/* Reusable component classes (Tailwind v4 needs @utility for classes used with @apply). */
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+@utility btn-secondary {
+  @apply btn border border-sand-300 bg-cream text-sand-800 hover:bg-sand-50;
+}
+@utility btn-danger {
+  @apply btn border border-red-200 bg-cream text-red-600 hover:bg-red-50;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-sand-700;
+}
+@utility input {
+  @apply block w-full rounded-lg border border-sand-300 bg-cream px-3 py-2.5 text-sm shadow-xs placeholder:text-sand-400
+    focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none aria-invalid:border-red-400;
+}
+@utility field-error {
+  @apply mt-1 text-sm text-red-600;
+}
+@utility card {
+  @apply rounded-2xl border border-sand-200 bg-cream shadow-xs;
+}
